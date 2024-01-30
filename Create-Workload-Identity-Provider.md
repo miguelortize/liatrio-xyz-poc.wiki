@@ -1,5 +1,9 @@
 # Setting up Workload Identity Federation for GitHub Actions
 
+### Goal:
+
+![](https://github.com/miguelortize/liatrio-xyz-poc/blob/main/img/GCP-GHA.jpg)
+
 ### Pre Steps:
 - Create a [Service Account](https://console.cloud.google.com/iam-admin/serviceaccounts/create?authuser=0&project=test-project-miguel)
 
