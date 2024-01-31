@@ -21,12 +21,12 @@ gcloud iam workload-identity-pools create "liatrio-xyz-poc" \
 
 ```
 PROJECT_ID=test-project-miguel
-gcloud iam workload-identity-pools providers create-oidc "github-actions" \
+gcloud iam workload-identity-pools providers create-oidc "github" \
   --project="${PROJECT_ID}" \
   --location="global" \
   --workload-identity-pool="liatrio-xyz-poc" \
   --display-name="Github Provider" \
-  --attribute-mapping="google.subject=assertion.sub,attribute.actor=assertion.actor,attribute.aud=assertion.aud" \
+  --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository" \
   --issuer-uri="https://token.actions.githubusercontent.com"
 ```
 
