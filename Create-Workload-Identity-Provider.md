@@ -48,3 +48,31 @@ gcloud iam service-accounts add-iam-policy-binding "${GCP_SERVICE_ACCOUNT}@${PRO
   --role="roles/iam.workloadIdentityUser" \
   --member="principalSet://iam.googleapis.com/projects/${PROJECT_ID}/locations/global/workloadIdentityPools/liatrio-xyz-poc/attribute.repository/miguelortize/liatrio-xyz-poc"
 ```
+
+## GKE and GCS permissions
+
+Grant GCS bucket permissions at project level:
+
+```
+PROJECT_NAME=test-project-miguel
+GCP_SERVICE_ACCOUNT=wip-service-account
+EMAIL="${GCP_SERVICE_ACCOUNT}@${PROJECT_NAME}.iam.gserviceaccount.com"
+
+gcloud projects add-iam-policy-binding ${PROJECT_NAME} \
+--member="serviceAccount:${EMAIL}" \
+--role='roles/storage.objectUser'
+```
+
+Grant GKE Cluster creation permissions at project level:
+
+```
+PROJECT_NAME=test-project-miguel
+GCP_SERVICE_ACCOUNT=wip-service-account
+EMAIL="${GCP_SERVICE_ACCOUNT}@${PROJECT_NAME}.iam.gserviceaccount.com"
+
+gcloud projects add-iam-policy-binding ${PROJECT_NAME} \
+--member="serviceAccount:${EMAIL}" \
+--role='roles/container.clusterAdmin'
+```
+
+
