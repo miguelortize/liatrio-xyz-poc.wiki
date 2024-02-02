@@ -7,7 +7,7 @@
 ### Pre Steps:
 - Create a [Service Account](https://console.cloud.google.com/iam-admin/serviceaccounts/create?authuser=0&project=test-project-miguel)
 
-### Steps
+## Create Workload Identity Provider and Federation.
 
 To use the new GitHub Actions auth action, you need to set up and configure Workload Identity Federation by creating a Workload Identity Pool and Workload Identity Provider:
 
