@@ -111,6 +111,14 @@ gcloud projects add-iam-policy-binding ${PROJECT_NAME} \
 --role='roles/compute.securityAdmin'
 ```
 
+Role to create instances that run as Service Account
 
+```
+PROJECT_NAME=test-project-miguel
+GCP_SERVICE_ACCOUNT=wip-service-account
+EMAIL="${GCP_SERVICE_ACCOUNT}@${PROJECT_NAME}.iam.gserviceaccount.com"
 
-
+gcloud projects add-iam-policy-binding ${PROJECT_NAME} \
+--member="serviceAccount:${EMAIL}" \
+--role='roles/iam.serviceAccountUser'
+```
